@@ -10,3 +10,6 @@
 - Codex: EvidenceLog, Inventory, QuestLog, DialogueRunner, SaveSystem + data kasus/dialog/item, uji sistem 27/27 lulus.
 - Lead: GameState autoload, HUD jurnal/inventory/objektif/dialog, tombol SIMPAN/MUAT, NPC Satria Wiranata, 6 titik bukti investigasi, quest kasus Wanasetra.
 - Uji integrasi 23/23 lulus; APK sistem inti 38 MB terbuild.
+
+## 12 Desember 2026 — Audit untuk Project Supervisor
+- Audit aktual repository vs dokumentasi; laporan di HANDOFF/REPORT_TO_CHATGPT.md. PROJECT_STATUS M3 diperbarui sesuai implementasi.

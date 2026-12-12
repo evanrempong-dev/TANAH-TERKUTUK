@@ -6,7 +6,7 @@ Terakhir diperbarui: 12 Desember 2026.
 - [x] M2 Build APK Android — toolchain (JDK 17, Android SDK, template Godot 4.7.2), APK debug arm64, landscape terverifikasi di manifest, tanda tangan valid.
 - [x] Visual Overhaul tahap 1 — tekstur PBR CC0 Poly Haven, Arka model manusia rigged CC0 Quaternius (24 animasi), langit senja, kabut, tonemap/glow, audio ambience malam prosedural, detail bangunan, papan nama, interior warung, kerusakan Rumah Kosong. Profiling: shadow caster 443 -> 24, MSAA mati.
 - [ ] Uji di Redmi 13 fisik (FPS asli, kenyamanan kontrol) — menunggu pemilik.
-- [ ] M3 Sistem inti — interaksi/bukti lengkap, dialog NPC, inventory, jurnal/papan investigasi.
+- [x] M3 Sistem inti — investigasi 6 titik bukti, dialog NPC Satria, inventory, jurnal, quest, save/load terintegrasi dan teruji (23/23 + 27/27). Papan investigasi belum.
 - [ ] M4 Konten Prototype 0.1 — 3 NPC, 1 kasus, 10 bukti, 1 encounter supernatural, penutup chapter, save/load.
 - [ ] M5 Optimasi & preset grafis Low/Medium/High setelah uji perangkat.
 
