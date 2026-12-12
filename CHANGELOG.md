@@ -22,3 +22,7 @@
 ## 12 Desember 2026 — Persiapan integrasi GLB Meshy (Milestone B final)
 - Folder intake assets/intake_meshy/ + validator tests/validate_glb.gd (muat, AABB/skala, mesh/material/tulang/animasi), teruji pada model Arka CC0: 4 mesh, 7 material, 62 tulang, 24 animasi, 1.87 m.
 - Menunggu GLB Meshy asli dari Project Owner; placeholder dipertahankan, encounter tidak dimulai.
+
+## 12 Desember 2026 — Upgrade GLB validator QA
+- Validator per kategori (karakter/makhluk/bangunan/vegetasi/umum) dengan konfigurasi data/validation/glb_rules.json, laporan PASS/FAIL + alasan + rekomendasi, kegagalan tidak menghentikan aset lain.
+- Teruji: Arka CC0 PASS; fixture rusak dan tanpa-mesh FAIL dengan alasan jelas (1/3 PASS satu jalan). Regresi 23/23 + 27/27 lulus. Laporan: HANDOFF/REPORT_GLB_VALIDATOR.md.
