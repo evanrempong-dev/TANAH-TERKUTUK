@@ -17,3 +17,4 @@ Godot 4.x/GDScript, Android dulu, third-person, single-player, region-based open
 Monetisasi, demo gratis vs berbayar, offline penuh saat rilis, ukuran final Wanasetra, daftar folklore final, model karakter final realistis.
 - Milestone B interim diterima Supervisor; final menunggu GLB Meshy dari Project Owner. Pipeline intake+validator siap dan teruji. Milestone A belum dimulai.
 - GLB validator QA per kategori selesai dan teruji (PASS Arka CC0, FAIL fixture rusak/tanpa mesh); menunggu GLB Meshy Project Owner untuk Milestone B final.
+- GLB validator final hardening selesai teruji; intake kosong dilaporkan INTAKE EMPTY, menunggu GLB Meshy Project Owner.

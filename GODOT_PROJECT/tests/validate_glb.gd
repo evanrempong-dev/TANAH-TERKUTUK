@@ -4,7 +4,7 @@ extends SceneTree
 ## Jalankan semua intake: godot --headless --path . -s res://tests/validate_glb.gd
 ## File tertentu: ... -- res://assets/intake_meshy/arka.glb [file lain...]
 ## Kegagalan satu aset tidak menghentikan pemeriksaan aset lain.
-## Kode keluar 0 = semua PASS (atau intake kosong), 1 = ada FAIL.
+## Kode keluar: 0 = ALL PASS, 1 = ada FAIL, 2 = INTAKE EMPTY, 3 = ERROR konfigurasi.
 
 const RULES_PATH := "res://data/validation/glb_rules.json"
 var _rules: Dictionary = {}
@@ -16,10 +16,27 @@ func _init() -> void:
 
 func _run() -> void:
 	var file := FileAccess.open(RULES_PATH, FileAccess.READ)
-	if file:
-		var parsed: Variant = JSON.parse_string(file.get_as_text())
-		if parsed is Dictionary:
-			_rules = parsed.get("kategori", {})
+	if file == null:
+		printerr("ERROR KONFIGURASI: file rules tidak ditemukan: ", RULES_PATH)
+		quit(3)
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if not (parsed is Dictionary) or not (parsed.get("kategori") is Dictionary):
+		printerr("ERROR KONFIGURASI: JSON rules rusak/tidak memiliki objek 'kategori': ", RULES_PATH)
+		quit(3)
+		return
+	_rules = parsed["kategori"]
+	for category in ["karakter", "makhluk", "bangunan", "vegetasi", "umum"]:
+		var rule: Variant = _rules.get(category)
+		if not (rule is Dictionary):
+			printerr("ERROR KONFIGURASI: kategori '", category, "' hilang di rules")
+			quit(3)
+			return
+		for key in ["wajib_mesh", "wajib_material", "wajib_skeleton", "animasi_wajib", "tinggi_min", "tinggi_maks", "lebar_maks", "alas_toleransi"]:
+			if not rule.has(key):
+				printerr("ERROR KONFIGURASI: kunci '", key, "' hilang pada kategori '", category, "'")
+				quit(3)
+				return
 	var paths: Array[String] = []
 	for arg in OS.get_cmdline_user_args():
 		paths.append(arg)
@@ -30,14 +47,14 @@ func _run() -> void:
 				if f.ends_with(".glb"):
 					paths.append("res://assets/intake_meshy/" + f)
 	if paths.is_empty():
-		print("VALIDASI GLB: intake kosong — menunggu aset Meshy dari Project Owner.")
-		quit(0)
+		print("INTAKE EMPTY: tidak ada GLB di assets/intake_meshy/ — BUKAN keberhasilan validasi; menunggu aset Meshy dari Project Owner.")
+		quit(2)
 		return
 	var passed := 0
 	for path in paths:
 		if await _validate(path):
 			passed += 1
-	print("RINGKASAN VALIDASI GLB: %d/%d PASS" % [passed, paths.size()])
+	print("RINGKASAN VALIDASI GLB: %s (%d/%d PASS)" % ["ALL PASS" if passed == paths.size() else "ADA FAIL", passed, paths.size()])
 	quit(0 if passed == paths.size() else 1)
 
 
@@ -67,7 +84,14 @@ func _validate(path: String) -> bool:
 		return false
 	root.add_child(instance)
 	await process_frame
-	var meshes := instance.find_children("*", "MeshInstance3D", true, false)
+	var mesh_nodes := instance.find_children("*", "MeshInstance3D", true, false)
+	if instance is MeshInstance3D:
+		mesh_nodes.append(instance)
+	var meshes: Array[Node] = []
+	for node in mesh_nodes:
+		var candidate := node as MeshInstance3D
+		if candidate.mesh != null and candidate.mesh.get_surface_count() > 0:
+			meshes.append(candidate)
 	var materials := {}
 	var aabb := AABB()
 	var first := true
@@ -90,7 +114,7 @@ func _validate(path: String) -> bool:
 		anims = anim_player.get_animation_list()
 	var recommendations: Array[String] = []
 	if rule.get("wajib_mesh", true) and meshes.is_empty():
-		problems.append("tidak ada mesh")
+		problems.append("tidak ada geometri mesh (node MeshInstance3D=%d, bergeometri=0)" % mesh_nodes.size())
 		recommendations.append("pastikan Meshy mengekspor geometri, bukan scene kosong")
 	if rule.get("wajib_material", true) and materials.is_empty():
 		problems.append("tidak ada material")
@@ -98,6 +122,17 @@ func _validate(path: String) -> bool:
 	if rule.get("wajib_skeleton", false) and bones == 0:
 		problems.append("skeleton wajib untuk kategori ini tetapi tidak ditemukan")
 		recommendations.append("rigging di Meshy atau sediakan model rigged")
+	if bones > 0 and not meshes.is_empty():
+		var rigged := 0
+		for node in meshes:
+			var mi := node as MeshInstance3D
+			if mi.skin != null and not mi.skeleton.is_empty() and mi.get_node_or_null(mi.skeleton) is Skeleton3D:
+				rigged += 1
+		if rigged == 0:
+			problems.append("Skeleton3D ada (%d tulang) tetapi tidak ada mesh terhubung rig (skin/skeleton path)" % bones)
+			recommendations.append("pastikan ekspor GLB menyertakan skinning mesh ke skeleton")
+		else:
+			print("  RIG: %d/%d mesh terhubung ke Skeleton3D" % [rigged, meshes.size()])
 	for needed in rule.get("animasi_wajib", []):
 		var found := false
 		for anim in anims:

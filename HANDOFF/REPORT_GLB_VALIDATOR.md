@@ -24,3 +24,12 @@ Regresi: uji integrasi SEMUA UJI LULUS (23/23), uji sistem SEMUA UJI SISTEM LULU
 - Intake masih kosong: GLB Meshy asli menunggu Project Owner.
 - Fixture rusak memunculkan error loader Godot di log sebelum laporan FAIL (perilaku mesin, laporan tetap jelas).
 - Validasi tekstur sebatas keberadaan material; resolusi/kompresi tekstur diperiksa saat integrasi.
+
+## Final Hardening (review Supervisor atas 5d5582f)
+1. INTAKE EMPTY dibedakan dari ALL PASS (kode keluar 2, teks eksplisit bukan keberhasilan).
+2. Geometri dihitung dari MeshInstance3D yang benar-benar memiliki Mesh bersurface; laporan kegagalan menyebut node vs bergeometri.
+3. Rig diverifikasi: Skeleton3D + skin + skeleton path mesh; Arka CC0: RIG 4/4 mesh terhubung.
+4. Rules hilang/rusak/tidak lengkap = ERROR KONFIGURASI jelas (kode keluar 3), teruji file hilang dan kategori hilang.
+5. Fixture baru: pohon_root_mesh.glb (root MeshInstance3D, PASS) dan pohon_mesh_tanpa_geometri.glb (FAIL node=1 bergeometri=0).
+6. Satu jalan 5 file: 2/5 PASS, kegagalan tidak menghentikan aset berikutnya.
+7. Regresi ulang: integrasi 23/23 dan sistem 27/27 SEMUA LULUS.
