@@ -1,0 +1,7 @@
+# CHANGELOG
+## 2026-12-12
+- GDD & PRD v1.1 diterima sebagai dokumen utama.
+- Prototype 0.1 Wanasetra: fondasi Godot 4.7.2, controller third-person, kontrol sentuh, blockout 5 bangunan (Rumah Kakek, Balai Desa, Warung, Rumah Kosong, Puskesmas Tua), hutan kecil, koper Kakek interaktif pertama.
+- APK debug Android pertama (arm64, landscape paksa, 27,2 MB).
+- Major Visual Overhaul tahap 1: PBR CC0, karakter rigged CC0, atmosfer kabut/senja, audio ambience, optimasi shadow/MSAA. APK overhaul 38 MB.
+- Repository lokal TANAH-TERKUTUK disusun (dokumentasi + GODOT_PROJECT) untuk diunggah ke GitHub private.

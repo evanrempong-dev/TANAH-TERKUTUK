@@ -1,0 +1,10 @@
+# Godot
+GODOT_PROJECT/.godot/
+*.import
+# Build
+*.apk
+*.aab
+*.idsig
+# OS/editor
+.DS_Store
+Thumbs.db
