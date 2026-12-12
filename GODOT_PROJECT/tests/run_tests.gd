@@ -101,6 +101,22 @@ func _run() -> void:
 		_check(String(hud.get("_toast_label").text).contains("keturunan terakhir"),
 			"memeriksa koper menampilkan pesan investigasi")
 
+	# Integrasi sistem inti: bukti koper tercatat, NPC + titik bukti ada, save/load jalan.
+	var gs := root.get_node_or_null("GameState")
+	_check(gs != null, "GameState autoload aktif")
+	if gs:
+		_check(gs.evidence.count() >= 1, "bukti koper tercatat di jurnal (%d)" % gs.evidence.count())
+		_check(gs.inventory.has_item("buku_catatan"), "item buku catatan masuk inventory")
+		_check(gs.current_objective().contains("Satria"), "objektif maju ke Satria: " + gs.current_objective())
+		_check(gs.save_game(player.global_position), "save progres berhasil")
+		_check(not gs.load_game().is_empty(), "load progres berhasil")
+	_check(main.find_child("NPC_Satria", true, false) != null, "NPC Satria Wiranata ada")
+	var evidence_spots := 0
+	for node in get_nodes_in_group("interactables"):
+		if String(node.get("evidence_id")) != "":
+			evidence_spots += 1
+	_check(evidence_spots >= 6, "titik bukti investigasi ada (%d)" % evidence_spots)
+
 	_finish()
 
 

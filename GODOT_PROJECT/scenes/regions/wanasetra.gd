@@ -240,6 +240,8 @@ func _build_props() -> void:
 	_build_lantern_post(Vector3(-4.5, 0, 30))
 	_build_gerobak(Vector3(-6.0, 0, 13))
 	_build_koper_interactable()
+	_build_evidence_spots()
+	_build_npc_satria()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
 	for i in 8:
@@ -388,6 +390,10 @@ func _build_koper_interactable() -> void:
 	interactable.prompt_text = "Periksa Koper Tua Kakek"
 	interactable.message = "Koper tua Kakek. Di dalamnya: buku catatan, foto-foto lama, dan peta bertanda merah. \"Jika kau membaca ini, berarti tanah itu telah memanggil keturunan terakhir.\""
 	interactable.position = Vector3(0, 0.4, 0)
+	interactable.evidence_id = "koper_kakek"
+	interactable.evidence_title = "Koper Tua Kakek"
+	interactable.item_id = "buku_catatan"
+	interactable.item_name = "Buku Catatan"
 	root.add_child(interactable)
 
 
@@ -501,3 +507,61 @@ func _build_hills() -> void:
 		instance.scale = Vector3(1.0, 0.22, 1.0)
 		instance.position = Vector3(cos(angle) * 58.0, -0.4, sin(angle) * 58.0)
 		add_child(instance)
+
+
+## Titik bukti investigasi di lokasi kasus (FR-05): penanda kecil menyala + Interactable.
+func _build_evidence_spots() -> void:
+	var spots := [
+		["catatan_puskesmas", "Catatan Pasien Puskesmas Tua", Vector3(-9.5, 0, 26), "Periksa Catatan Puskesmas", "Daftar pasien lama. Beberapa nama dicoret dengan tinta merah, tanggalnya sama: malam penduduk mulai hilang."],
+		["arsip_balai_desa", "Arsip Balai Desa", Vector3(7.5, 0, -12), "Periksa Arsip Balai Desa", "Arsip desa rapi, tapi satu bundel tahun 1948 hilang. Sisa sampulnya bertuliskan nama keluarga Arka."],
+		["jejak_rumah_kosong", "Jejak di Rumah Kosong", Vector3(10.5, 0, 10), "Periksa Jejak Rumah Kosong", "Debu tebal, tapi ada jejak kaki baru menuju dinding belakang. Di sana tergantung foto keluarga yang wajahnya digores."],
+		["kesaksian_warung", "Kesaksian Pemilik Warung", Vector3(-8.5, 0, 8), "Tanya Pemilik Warung", "Pemilik warung berbisik: yang hilang bukan pergi. Mereka dipanggil namanya tengah malam, lalu berjalan ke hutan."],
+		["sesaji_punden", "Sesaji Baru di Punden", Vector3(5.5, 0, 0.5), "Periksa Sesaji Punden", "Sesaji masih segar. Seseorang masih memberi makan sesuatu di punden ini, padahal desa mengaku sudah berhenti."],
+	]
+	for spot in spots:
+		var root := Node3D.new()
+		root.name = "Bukti_" + spot[0]
+		root.position = spot[2]
+		add_child(root)
+		var marker := _box(root, Vector3(0.34, 0.5, 0.34), Vector3(0, 0.55, 0), Color(0.9, 0.75, 0.35), false)
+		var mat := marker.mesh.material as StandardMaterial3D
+		mat.emission_enabled = true
+		mat.emission = Color(1.0, 0.72, 0.25)
+		mat.emission_energy_multiplier = 0.9
+		var it := Interactable.new()
+		it.prompt_text = spot[3]
+		it.message = spot[4]
+		it.evidence_id = spot[0]
+		it.evidence_title = spot[1]
+		it.position = Vector3(0, 0.6, 0)
+		root.add_child(it)
+
+
+## NPC pertama: Satria Wiranata di depan Balai Desa (FR-06), dialog dari data JSON.
+func _build_npc_satria() -> void:
+	var root := Node3D.new()
+	root.name = "NPC_Satria"
+	root.position = Vector3(6.0, 0, -6.0)
+	root.rotation.y = -0.6
+	add_child(root)
+	var scene := load("res://assets/characters/arka/hoodie_character.glb") as PackedScene
+	if scene:
+		var model := scene.instantiate() as Node3D
+		model.scale = Vector3.ONE * 0.97
+		root.add_child(model)
+		var anim := model.find_child("AnimationPlayer", true, false) as AnimationPlayer
+		if anim and anim.has_animation("Idle"):
+			anim.get_animation("Idle").loop_mode = Animation.LOOP_LINEAR
+			anim.play("Idle")
+	var label := Label3D.new()
+	label.text = "Satria Wiranata"
+	label.position = Vector3(0, 2.15, 0)
+	label.font_size = 42
+	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	label.modulate = Color(0.95, 0.9, 0.75)
+	root.add_child(label)
+	var it := Interactable.new()
+	it.prompt_text = "Bicara dengan Satria Wiranata"
+	it.dialogue_path = "res://data/dialogues/satria.json"
+	it.position = Vector3(0, 1.0, 0)
+	root.add_child(it)

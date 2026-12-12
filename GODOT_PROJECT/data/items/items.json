@@ -1,0 +1,8 @@
+{
+  "items": [
+    {"id": "lentera", "name": "Lentera Minyak", "description": "Lentera tua dari Rumah Kakek. Cahayanya kecil, tapi cukup untuk membaca tanah yang tidak mau dibaca."},
+    {"id": "koper", "name": "Koper Tua Kakek", "description": "Koper kulit berisi buku catatan, foto lama, surat, dan peta bertanda merah."},
+    {"id": "buku_catatan", "name": "Catatan Tanah Terlarang", "description": "Buku catatan kakek. Nama Arka tercatat di dalamnya sejak 1948."},
+    {"id": "kunci_puskesmas", "name": "Kunci Puskesmas Tua", "description": "Kunci berkarat dengan gantungan palang merah yang sudah pudar."}
+  ]
+}

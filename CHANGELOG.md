@@ -5,3 +5,8 @@
 - APK debug Android pertama (arm64, landscape paksa, 27,2 MB).
 - Major Visual Overhaul tahap 1: PBR CC0, karakter rigged CC0, atmosfer kabut/senja, audio ambience, optimasi shadow/MSAA. APK overhaul 38 MB.
 - Repository lokal TANAH-TERKUTUK disusun (dokumentasi + GODOT_PROJECT) untuk diunggah ke GitHub private.
+
+## 12 Desember 2026 — Sistem inti terintegrasi
+- Codex: EvidenceLog, Inventory, QuestLog, DialogueRunner, SaveSystem + data kasus/dialog/item, uji sistem 27/27 lulus.
+- Lead: GameState autoload, HUD jurnal/inventory/objektif/dialog, tombol SIMPAN/MUAT, NPC Satria Wiranata, 6 titik bukti investigasi, quest kasus Wanasetra.
+- Uji integrasi 23/23 lulus; APK sistem inti 38 MB terbuild.

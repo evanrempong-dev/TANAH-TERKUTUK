@@ -1,0 +1,39 @@
+{
+  "start": "sapa",
+  "nodes": {
+    "sapa": {
+      "speaker": "Satria Wiranata",
+      "text": "Kau cucunya, ya? Wajahmu mirip dia waktu muda. Wanasetra tidak banyak berubah... atau mungkin kami yang berpura-pura tidak berubah.",
+      "choices": [
+        {"text": "Kakek pernah tinggal di sini?", "next": "kakek"},
+        {"text": "Saya dengar ada penduduk yang hilang.", "next": "hilang"}
+      ]
+    },
+    "kakek": {
+      "speaker": "Satria Wiranata",
+      "text": "Pernah. Lalu suatu malam ia pergi dan tidak pernah kembali. Kami dilarang membicarakannya. Aku sendiri yang membuat larangan itu.",
+      "choices": [
+        {"text": "Kenapa dilarang?", "next": "larangan"},
+        {"text": "Baik, saya cari tahu sendiri.", "next": "penutup"}
+      ]
+    },
+    "hilang": {
+      "speaker": "Satria Wiranata",
+      "text": "Rumor itu lagi. Orang pergi merantau, itu saja. Desa ini aman, Nak. Jangan dengarkan cerita warung.",
+      "choices": [
+        {"text": "Tapi catatan puskesmas berkata lain.", "next": "larangan"},
+        {"text": "Baik, terima kasih, Pak.", "next": "penutup"}
+      ]
+    },
+    "larangan": {
+      "speaker": "Satria Wiranata",
+      "text": "...Kau benar-benar cucunya. Dengar, ada tanah di pinggir hutan yang tidak boleh kau injak sebelum kau paham apa yang kakekmu sembunyikan. Mulailah dari koper itu.",
+      "choices": []
+    },
+    "penutup": {
+      "speaker": "Satria Wiranata",
+      "text": "Hati-hati di jalan desa kalau malam. Lentera jangan sampai padam.",
+      "choices": []
+    }
+  }
+}

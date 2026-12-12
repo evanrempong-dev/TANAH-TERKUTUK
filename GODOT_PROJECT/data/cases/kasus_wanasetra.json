@@ -1,0 +1,17 @@
+{
+  "id": "kasus_wanasetra",
+  "judul": "Hilangnya Penduduk Wanasetra",
+  "ringkasan": "Arka tiba di Desa Wanasetra membawa koper warisan kakeknya. Rumor penduduk yang hilang dan nama Arka yang tercatat sejak 1948 membuka kasus pertama: apa yang sebenarnya terjadi di desa ini, dan siapa yang menghapus jejaknya?",
+  "bukti": [
+    {"id": "koper_kakek", "judul": "Koper Tua Kakek", "lokasi": "Beranda Rumah Kakek", "tbd": false},
+    {"id": "catatan_tanah_terlarang", "judul": "Buku Catatan Tanah Terlarang", "lokasi": "Di dalam koper Kakek", "tbd": false},
+    {"id": "foto_lama_wanasetra", "judul": "Foto Lama Desa Wanasetra", "lokasi": "Di dalam koper Kakek", "tbd": false},
+    {"id": "surat_kakek", "judul": "Surat Terakhir Kakek", "lokasi": "Di dalam koper Kakek", "tbd": true},
+    {"id": "peta_bertanda_merah", "judul": "Peta Indonesia Bertanda Merah", "lokasi": "Di dalam koper Kakek", "tbd": false},
+    {"id": "catatan_puskesmas", "judul": "Catatan Pasien Puskesmas Tua", "lokasi": "Puskesmas Tua", "tbd": true},
+    {"id": "arsip_balai_desa", "judul": "Arsip Balai Desa yang Hilang Sebagian", "lokasi": "Balai Desa", "tbd": true},
+    {"id": "jejak_rumah_kosong", "judul": "Jejak di Rumah Kosong", "lokasi": "Rumah Kosong", "tbd": true},
+    {"id": "kesaksian_warung", "judul": "Kesaksian Pemilik Warung", "lokasi": "Warung", "tbd": true},
+    {"id": "sesaji_punden", "judul": "Sesaji Baru di Punden", "lokasi": "Punden tepi jalan desa", "tbd": true}
+  ]
+}
