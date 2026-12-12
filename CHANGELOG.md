@@ -13,3 +13,8 @@
 
 ## 12 Desember 2026 — Audit untuk Project Supervisor
 - Audit aktual repository vs dokumentasi; laporan di HANDOFF/REPORT_TO_CHATGPT.md. PROJECT_STATUS M3 diperbarui sesuai implementasi.
+
+## 12 Desember 2026 — Milestone B (Meshy Prioritas 1, tahap interim)
+- Atap joglo bertingkat Rumah Kakek, vegetasi tropis kelapa+pakis, siluet persiapan Kuntilanak (bukan encounter).
+- Paket prompt Meshy siap tempel di DEVELOPMENT/MESHY_PROMPTS.md; akun Meshy belum login, aset GLB asli menunggu akses pemilik.
+- Uji 23/23 + 27/27 lulus; profil 1218 node/836 mesh/30 shadow caster. Laporan: HANDOFF/REPORT_MILESTONE_B.md.

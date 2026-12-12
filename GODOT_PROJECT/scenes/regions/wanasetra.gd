@@ -156,6 +156,19 @@ func _build_building(building_name: String, pos: Vector3, size: Vector3, wall_st
 			mat.emission = Color(1.0, 0.62, 0.28)
 			mat.emission_energy_multiplier = 0.55
 
+	if building_name == "Rumah Kakek":
+		# Atap joglo bertingkat (Milestone B, menunggu model Meshy final).
+		var upper := PrismMesh.new()
+		upper.size = Vector3(size.x * 0.55, 1.7, size.z * 0.55)
+		upper.material = _pbr("roof", Color(0.88, 0.76, 0.68), 3.0)
+		var upper_instance := MeshInstance3D.new()
+		upper_instance.mesh = upper
+		upper_instance.position = Vector3(0, size.y + 3.1, 0)
+		root.add_child(upper_instance)
+		_box(root, Vector3(size.x * 0.55 + 0.2, 0.16, 0.42), Vector3(0, size.y + 4.0, 0), Color(0.38, 0.20, 0.14), false)
+		for sx in [-1.0, 1.0]:
+			for sz in [-1.0, 1.0]:
+				_box(root, Vector3(0.22, 3.4, 0.22), Vector3(sx * (size.x * 0.5 + 0.35), 1.9, sz * (size.z * 0.42)), Color(0.36, 0.25, 0.16), true, "wood", 1.0)
 	if building_name == "Warung":
 		_build_warung_etalase(root, door_side, size)
 	if building_name == "Puskesmas Tua":
@@ -241,6 +254,8 @@ func _build_props() -> void:
 	_build_gerobak(Vector3(-6.0, 0, 13))
 	_build_koper_interactable()
 	_build_evidence_spots()
+	_build_tropical_vegetation()
+	_build_kuntilanak_preparation()
 	_build_npc_satria()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 99
@@ -462,6 +477,19 @@ func _build_building_details(root: Node3D, building_name: String, size: Vector3,
 		_box(root, Vector3(0.7, 0.12, 0.9),
 			Vector3(door_side * (size.x * 0.5 + 2.8), 0.08, 1.8),
 			Color(0.80, 0.66, 0.58), false, "roof", 1.0)
+	if building_name == "Rumah Kakek":
+		# Atap joglo bertingkat (Milestone B, menunggu model Meshy final).
+		var upper := PrismMesh.new()
+		upper.size = Vector3(size.x * 0.55, 1.7, size.z * 0.55)
+		upper.material = _pbr("roof", Color(0.88, 0.76, 0.68), 3.0)
+		var upper_instance := MeshInstance3D.new()
+		upper_instance.mesh = upper
+		upper_instance.position = Vector3(0, size.y + 3.1, 0)
+		root.add_child(upper_instance)
+		_box(root, Vector3(size.x * 0.55 + 0.2, 0.16, 0.42), Vector3(0, size.y + 4.0, 0), Color(0.38, 0.20, 0.14), false)
+		for sx in [-1.0, 1.0]:
+			for sz in [-1.0, 1.0]:
+				_box(root, Vector3(0.22, 3.4, 0.22), Vector3(sx * (size.x * 0.5 + 0.35), 1.9, sz * (size.z * 0.42)), Color(0.36, 0.25, 0.16), true, "wood", 1.0)
 	if building_name == "Warung":
 		# Interior warung terlihat dari beranda: rak belakang + meja + bangku.
 		_box(root, Vector3(0.5, 2.0, 4.4), Vector3(-door_side * (size.x * 0.5 - 0.6), 1.4, 0),
@@ -480,8 +508,8 @@ func _build_building_details(root: Node3D, building_name: String, size: Vector3,
 func _build_hills() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 31
-	for i in 9:
-		var angle := TAU * i / 9.0 + rng.randf_range(-0.15, 0.15)
+	for i in 7:
+		var angle := TAU * i / 7.0 + rng.randf_range(-0.15, 0.15)
 		var dist := rng.randf_range(95.0, 135.0)
 		var height := rng.randf_range(22.0, 40.0)
 		var cone := CylinderMesh.new()
@@ -565,3 +593,98 @@ func _build_npc_satria() -> void:
 	it.dialogue_path = "res://data/dialogues/satria.json"
 	it.position = Vector3(0, 1.0, 0)
 	root.add_child(it)
+
+
+## Vegetasi tropis Milestone B: kelapa + pakis (pengganti sementara aset Meshy).
+func _build_tropical_vegetation() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1234
+	for pos in [Vector3(-20, 0, -20), Vector3(21, 0, -18), Vector3(-22, 0, 16), Vector3(20, 0, 24), Vector3(-19, 0, 36), Vector3(23, 0, 2)]:
+		_build_palm_tree(pos, rng)
+	for i in 16:
+		var pos := Vector3(rng.randf_range(-30.0, 30.0), 0, rng.randf_range(-30.0, 44.0))
+		if absf(pos.x) < 4.5:
+			continue
+		_build_fern(pos, rng)
+
+
+func _build_palm_tree(pos: Vector3, rng: RandomNumberGenerator) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	add_child(root)
+	var lean := rng.randf_range(-0.10, 0.10)
+	for i in 5:
+		var seg := CylinderMesh.new()
+		seg.top_radius = 0.13
+		seg.bottom_radius = 0.17
+		seg.height = 1.5
+		seg.material = _material(Color(0.45, 0.38, 0.30))
+		var inst := MeshInstance3D.new()
+		inst.mesh = seg
+		inst.position = Vector3(lean * i * 1.5, 0.75 + i * 1.45, 0)
+		inst.rotation.z = lean
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(inst)
+	var top := Vector3(lean * 7.5, 7.6, 0)
+	for i in 7:
+		var frond := _box(root, Vector3(0.30, 0.03, 2.9), top, Color(0.20, 0.42, 0.18).lightened(rng.randf_range(0.0, 0.10)), false)
+		frond.rotation.y = TAU * i / 7.0
+		frond.translate_object_local(Vector3(0, 0.35, -1.45))
+		frond.rotation.x = deg_to_rad(-30.0)
+	for i in 3:
+		var nut := SphereMesh.new()
+		nut.radius = 0.16
+		nut.height = 0.32
+		nut.material = _material(Color(0.35, 0.42, 0.20))
+		var nut_inst := MeshInstance3D.new()
+		nut_inst.mesh = nut
+		nut_inst.position = top + Vector3(0.22 * cos(i * 2.1), -0.25, 0.22 * sin(i * 2.1))
+		nut_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		root.add_child(nut_inst)
+	_add_collision(self, Vector3(0.55, 7.0, 0.55), pos + Vector3(0, 3.5, 0))
+
+
+func _build_fern(pos: Vector3, rng: RandomNumberGenerator) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	add_child(root)
+	for i in 4:
+		var leaf := _box(root, Vector3(0.16, 0.02, 0.85), Vector3(0, 0.28, 0), Color(0.18, 0.40, 0.17).lightened(rng.randf_range(0.0, 0.12)), false)
+		leaf.rotation.y = TAU * i / 4.0 + rng.randf_range(-0.2, 0.2)
+		leaf.translate_object_local(Vector3(0, 0.12, -0.42))
+		leaf.rotation.x = deg_to_rad(-35.0)
+
+
+## Persiapan model Kuntilanak Milestone B: siluet statis di tepi hutan.
+## BUKAN encounter — tanpa AI/trigger, menunggu Milestone A + aset Meshy final.
+func _build_kuntilanak_preparation() -> void:
+	var root := Node3D.new()
+	root.name = "KuntilanakPreparation"
+	root.position = Vector3(38.0, 0.35, -26.0)
+	root.rotation.y = -2.2
+	add_child(root)
+	var dress := CylinderMesh.new()
+	dress.top_radius = 0.20
+	dress.bottom_radius = 0.55
+	dress.height = 1.55
+	dress.material = _material(Color(0.88, 0.86, 0.80))
+	var dress_inst := MeshInstance3D.new()
+	dress_inst.mesh = dress
+	dress_inst.position = Vector3(0, 0.78, 0)
+	dress_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(dress_inst)
+	var head := SphereMesh.new()
+	head.radius = 0.17
+	head.height = 0.36
+	head.material = _material(Color(0.82, 0.78, 0.72))
+	var head_inst := MeshInstance3D.new()
+	head_inst.mesh = head
+	head_inst.position = Vector3(0, 1.72, 0)
+	head_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	root.add_child(head_inst)
+	# Rambut hitam panjang menutup wajah dan punggung.
+	_box(root, Vector3(0.34, 1.15, 0.10), Vector3(0, 1.30, -0.16), Color(0.05, 0.05, 0.06), false)
+	_box(root, Vector3(0.30, 0.95, 0.08), Vector3(0, 1.38, 0.15), Color(0.05, 0.05, 0.06), false)
+	for sx in [-0.30, 0.30]:
+		var arm := _box(root, Vector3(0.09, 0.85, 0.09), Vector3(sx, 1.05, 0), Color(0.84, 0.82, 0.76), false)
+		arm.rotation.z = sx * 0.35
