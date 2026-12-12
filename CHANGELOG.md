@@ -18,3 +18,7 @@
 - Atap joglo bertingkat Rumah Kakek, vegetasi tropis kelapa+pakis, siluet persiapan Kuntilanak (bukan encounter).
 - Paket prompt Meshy siap tempel di DEVELOPMENT/MESHY_PROMPTS.md; akun Meshy belum login, aset GLB asli menunggu akses pemilik.
 - Uji 23/23 + 27/27 lulus; profil 1218 node/836 mesh/30 shadow caster. Laporan: HANDOFF/REPORT_MILESTONE_B.md.
+
+## 12 Desember 2026 — Persiapan integrasi GLB Meshy (Milestone B final)
+- Folder intake assets/intake_meshy/ + validator tests/validate_glb.gd (muat, AABB/skala, mesh/material/tulang/animasi), teruji pada model Arka CC0: 4 mesh, 7 material, 62 tulang, 24 animasi, 1.87 m.
+- Menunggu GLB Meshy asli dari Project Owner; placeholder dipertahankan, encounter tidak dimulai.
